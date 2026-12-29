@@ -1,0 +1,26 @@
+---
+- name: configure nginx web server
+  hosts: developers
+  become: true
+  tasks:
+    - name: install nginx
+      yum:
+        name: nginx
+        state: present
+    - name: start and enable
+      service:
+        name: nginx 
+        state: started
+        enabled: true
+    - name: install git
+      yum:
+        name: git
+        state: present
+    - name: delete existing file
+      file:
+        path: /usr/share/nginx/html
+        state: absent
+    - name: dowanlaod code form git hub
+      command: https://github.com/kiran-sehgal/boothapp.git
+    - name: copy and paste the code
+      command: cp -rvf boothapp/* /usr/nginx/share/html

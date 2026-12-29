@@ -1,0 +1,19 @@
+---
+ - name: manage docker
+   hosts: developers[1]
+   tasks:
+     - name: install docker
+       dnf:
+         name: docker
+         state: present
+     - name: start and enable docker
+       service:
+         name: docker
+         state: started
+         enabled: yes
+     - name: create docker container con3
+       community.docker.docker_container:
+         name: con3
+         image: kiransehgal01995/car
+         ports:
+           - "0.0.0.0:85:80"

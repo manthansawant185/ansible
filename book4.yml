@@ -1,0 +1,32 @@
+---
+- name: manage docker container
+  hosts: developers[1]
+  become: true
+  tasks:
+    - name: install packages
+      yum:
+        name:
+          - docker
+          - git
+          - wget
+          - unzip
+        state: present
+
+    - name: start and enable
+      service: 
+        name: docker
+        state: started
+        enabled: yes
+    - name: add itadmin user into dokcer group
+      user:
+        name: ansible
+        groups: docker
+        append: true 
+
+    - name: create first conatainer
+      command: docker run -dt --name=con1 -t -p 81:80 kiransehgal01995/painter2026
+
+    - name: downlaod from git
+      command: git clone https://github.com/kiran-sehgal/digital.git  
+    - name: create second container
+      command: docker run -dt --name=con2 -v /home/itadmin/digital/:/usr/share/nginx/html/ --privileged=true -t -p 82:80 nginx

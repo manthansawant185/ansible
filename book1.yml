@@ -1,0 +1,10 @@
+---
+- name: first playbook
+  hosts: all
+  become: true
+
+  tasks:
+    - name: first user
+      user:
+         name: sachin
+         state: present
