@@ -1,0 +1,18 @@
+---
+- name: manage package using vaialbe
+  hosts: all
+  become: yes
+  vars:
+    tools:
+      - wget
+      - unzip
+      - vsftpd
+  tasks:
+    - name: check if the {{ tools }} exists or not
+      command: "rpm -q {{ item }}"
+      loop: "{{ tools }}"
+      ignore_errors: yes
+    - name : install the {{ tools }}
+      yum:
+        name: "{{ tools }}"
+        state: present

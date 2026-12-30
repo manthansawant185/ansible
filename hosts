@@ -1,0 +1,7 @@
+[web]
+192.168.0.44 ansible_user=root hostname=web-designer
+[developers]
+192.168.0.33 ansible_user=ansible hostname=dev1
+192.168.0.28 ansible_user=ansible hostname=dev2
+[web:vars]
+ansible_password=root

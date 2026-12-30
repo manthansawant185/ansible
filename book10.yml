@@ -1,0 +1,11 @@
+---
+- name: check time and date
+  hosts: all
+  tasks:
+    - name: genrate time and date 
+      command: date
+      register: date
+    - name: disply time and date
+      debug:
+        msg: "{{ date }}"
+      

@@ -1,0 +1,9 @@
+---
+- name: sample varible program
+  hosts: all
+  vars: 
+    a: pune
+  tasks:
+    - name: the city we are in {{ a }}
+      debug:
+        msg: "{{ a }} is veryy cold today"

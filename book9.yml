@@ -1,0 +1,17 @@
+---
+- name: create multiple user using loops
+  hosts: all
+  vars:
+    user: 
+      - anil
+      - sunil
+      - karan
+      - suraj
+  tasks: 
+    - name: creatint all user
+      user:
+        name: "{{ item }}"
+        state: present
+      loop: "{{user}}"
+
+

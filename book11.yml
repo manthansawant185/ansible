@@ -1,0 +1,17 @@
+---
+- name: learn special variable
+  hosts: all
+
+  tasks:
+    - name: print a variable
+      debug:
+        msg: "{{ ansible_hostname }}"
+    - name: print full node name
+      debug:
+        msg: "{{ ansible_nodename }}"
+    - name: display total memory
+      debug:
+        msg: "{{ ansible_memfree_mb}}"
+    - name: display OS memry is {{ ansible_os_family}}
+      debug:
+        msg: "{{ ansible_os_family}}"
