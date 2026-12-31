@@ -1,0 +1,8 @@
+---
+- name: manage user group and package
+  hosts: all
+  vars_files:
+    - imp/myvar.yml
+  tasks:
+    - import_tasks: imp/tasks.yml
+- import_playbook: imp/mybook.yml

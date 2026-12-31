@@ -1,0 +1,23 @@
+---
+- name: configure docker container
+  hosts: developers[1]
+  tasks:
+    - name: install docker
+      yum:
+        name: docker
+        state: present
+    - name: start and enable docker
+      service:
+        name: docker
+        state: started
+        enabled: yes
+    - name: add ansible docker-group
+      user:
+        name: ansible
+        groups: docker
+        append: yes
+    - name: create container
+      command: docker run -dt --name c1 -t -p 80:80 nginx:latest
+      ignore_errors: true
+
+

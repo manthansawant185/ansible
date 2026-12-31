@@ -1,0 +1,16 @@
+ - name: create user account
+   user:
+     name: "{{ item }}"
+     state: present
+   loop: "{{ u }}"
+ - name: create groups
+   group:
+     name: "{{ item }}"
+     state: present
+   loop: "{{ g }}"
+ - name: install packages
+   yum:
+     name: "{{ item }}"
+     state: present
+   loop: "{{ p }}"
+
